@@ -1,14 +1,36 @@
-TUM: compile run	
-	
-	
-compile:
-	gcc -I ./include/ -o ./lib/canli.o -c ./src/canli.c
-	gcc -I ./include/ -o ./lib/bitki.o -c ./src/bitki.c
-	gcc -I ./include/ -o ./lib/bocek.o -c ./src/bocek.c
-	gcc -I ./include/ -o ./lib/pire.o -c ./src/pire.c
-	gcc -I ./include/ -o ./lib/sinek.o -c ./src/sinek.c
-	gcc -I ./include/ -o ./lib/habitat.o -c ./src/habitat.c
-	gcc -I ./include/ -o ./bin/test ./lib/bitki.o ./lib/bocek.o ./lib/sinek.o ./lib/pire.o ./lib/canli.o ./lib/habitat.o ./src/test.c
-	
-run:
-	./bin/test
+CC = gcc
+CFLAGS = -I ./include -Wall -Wextra
+
+SRC_DIR = src
+OBJ_DIR = lib
+BIN_DIR = bin
+TARGET = $(BIN_DIR)/test
+
+OBJECTS = \
+	$(OBJ_DIR)/canli.o \
+	$(OBJ_DIR)/bitki.o \
+	$(OBJ_DIR)/bocek.o \
+	$(OBJ_DIR)/pire.o \
+	$(OBJ_DIR)/sinek.o \
+	$(OBJ_DIR)/habitat.o
+
+.PHONY: all compile run clean
+
+all: compile
+
+compile: $(TARGET)
+
+$(TARGET): $(OBJECTS) $(SRC_DIR)/test.c | $(BIN_DIR)
+	$(CC) $(CFLAGS) -o $@ $(OBJECTS) $(SRC_DIR)/test.c
+
+$(OBJ_DIR)/%.o: $(SRC_DIR)/%.c | $(OBJ_DIR)
+	$(CC) $(CFLAGS) -o $@ -c $<
+
+$(BIN_DIR) $(OBJ_DIR):
+	mkdir -p $@
+
+run: compile
+	./$(TARGET)
+
+clean:
+	rm -f $(OBJ_DIR)/*.o $(BIN_DIR)/test $(BIN_DIR)/test.exe

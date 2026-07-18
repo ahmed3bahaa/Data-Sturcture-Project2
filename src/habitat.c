@@ -1,4 +1,10 @@
 #include "habitat.h"
+#include "platform.h"
+
+static int sembol_mu(const char *hucre, const char *sembol)
+{
+    return hucre != NULL && strcmp(hucre, sembol) == 0;
+}
 char *savechar[10000][10000]; // karaketer leri tutacak olan dizi
 int satir;                    //  dosyadaki satir sayisi kayit edecek olan int
 int sutun;                    // dosyadaki sutun sayisi kayit edecek olan int
@@ -26,7 +32,7 @@ habitat newhabitat()
 
     if (file == NULL)
     {
-        fprintf(stderr, "Failed to open file %s\n");
+        fprintf(stderr, "Failed to open file %s\n", "data.txt");
         perror("Error");
         return NULL;
     }
@@ -125,20 +131,20 @@ habitat newhabitat()
 void karakter(int i, int j, int x, int y) // yeme islemi
 {
     // hangi karakter varsa ona gore bir sonrakine savasa girer
-    if (savechar[i][j] == "C ") // bocek ise yapilmasi gereken islemler alta yer aliyor
+    if (sembol_mu(savechar[i][j], "C ")) // bocek ise yapilmasi gereken islemler alta yer aliyor
     {
 
-        while (!(savechar[i][j] == "X ")) // c kaybetmesine yada kazanmasina kadar devam et
+        while (!sembol_mu(savechar[i][j], "X ")) // c kaybetmesine yada kazanmasina kadar devam et
         {
-            if (savechar[x][y + 1] == "B " || savechar[x][y + 1] == "P ")
+            if (sembol_mu(savechar[x][y + 1], "B ") || sembol_mu(savechar[x][y + 1], "P "))
             {
                 savechar[x][y + 1] = "X ";
             }
-            else if (savechar[x][y + 1] == "S ")
+            else if (sembol_mu(savechar[x][y + 1], "S "))
             {
                 savechar[i][j] = "X ";
             }
-            else if (savechar[x][y + 1] == "C ")
+            else if (sembol_mu(savechar[x][y + 1], "C "))
             {
                 if (data[i][j] > data[x][y + 1])
                 {
@@ -157,7 +163,7 @@ void karakter(int i, int j, int x, int y) // yeme islemi
                     }
                 }
             }
-            else if (savechar[x][y + 1] == "X ")
+            else if (sembol_mu(savechar[x][y + 1], "X "))
             {
                 if (y == sutun - 1 && x != satir)
                 {
@@ -171,14 +177,14 @@ void karakter(int i, int j, int x, int y) // yeme islemi
                 x++;
                 y = -2;
             }
-            system("cls");
+            clear_screen();
             for (int a = 0; a <= satir; a++)
             {
                 for (int b = 0; b <= sutun; b++)
                 {
                     printf("%s", savechar[a][b]);
                 }
-                printf("%s\n");
+                printf("\n");
             }
 
             if (y == (sutun) && x == satir)
@@ -194,7 +200,7 @@ void karakter(int i, int j, int x, int y) // yeme islemi
 
     // dolastiktan sonra eger canli olmus ise yapilmasi gereken if kuralli asagda yer aliyor
 
-    else if (savechar[i][j] == "X ")
+    else if (sembol_mu(savechar[i][j], "X "))
     {
         if (j == sutun && i != satir)
         {
@@ -212,20 +218,20 @@ void karakter(int i, int j, int x, int y) // yeme islemi
     }
 
     // eger canli sinek se yapilmasi gereken islemler asagda yer aliyordur
-    else if (savechar[i][j] == "S ")
+    else if (sembol_mu(savechar[i][j], "S "))
     {
 
-        while (!(savechar[i][j] == "X ")) // s kaybetmesine yada kazanmasina kadar devam et
+        while (!sembol_mu(savechar[i][j], "X ")) // s kaybetmesine yada kazanmasina kadar devam et
         {
-            if (savechar[x][y + 1] == "C " || savechar[x][y + 1] == "P ")
+            if (sembol_mu(savechar[x][y + 1], "C ") || sembol_mu(savechar[x][y + 1], "P "))
             {
                 savechar[x][y + 1] = "X ";
             }
-            else if (savechar[x][y + 1] == "B ")
+            else if (sembol_mu(savechar[x][y + 1], "B "))
             {
                 savechar[i][j] = "X ";
             }
-            else if (savechar[x][y + 1] == "S ")
+            else if (sembol_mu(savechar[x][y + 1], "S "))
             {
                 if (data[i][j] > data[x][y + 1])
                 {
@@ -244,7 +250,7 @@ void karakter(int i, int j, int x, int y) // yeme islemi
                     }
                 }
             }
-            else if (savechar[x][y + 1] == "X ")
+            else if (sembol_mu(savechar[x][y + 1], "X "))
             {
                 if (y == sutun - 1)
                 {
@@ -257,14 +263,14 @@ void karakter(int i, int j, int x, int y) // yeme islemi
                 x++;
                 y = -2;
             }
-            system("cls");
+            clear_screen();
             for (int a = 0; a <= satir; a++)
             {
                 for (int b = 0; b <= sutun; b++)
                 {
                     printf("%s", savechar[a][b]);
                 }
-                printf("%s\n");
+                printf("\n");
             }
 
             if (y == (sutun) && x == satir)
@@ -279,20 +285,20 @@ void karakter(int i, int j, int x, int y) // yeme islemi
 
     // eger canli bitki ise yapilmasi gereken islemler asagda yer aliyor
 
-    else if (savechar[i][j] == "B ")
+    else if (sembol_mu(savechar[i][j], "B "))
     {
 
-        while (!(savechar[i][j] == "X ")) // b kaybetmesine yada kazanmasina kadar devam et
+        while (!sembol_mu(savechar[i][j], "X ")) // b kaybetmesine yada kazanmasina kadar devam et
         {
-            if (savechar[x][y + 1] == "S " || savechar[x][y + 1] == "P ")
+            if (sembol_mu(savechar[x][y + 1], "S ") || sembol_mu(savechar[x][y + 1], "P "))
             {
                 savechar[x][y + 1] = "X ";
             }
-            else if (savechar[x][y + 1] == "C ")
+            else if (sembol_mu(savechar[x][y + 1], "C "))
             {
                 savechar[i][j] = "X ";
             }
-            else if (savechar[x][y + 1] == "B ")
+            else if (sembol_mu(savechar[x][y + 1], "B "))
             {
                 if (data[i][j] > data[x][y + 1])
                 {
@@ -316,7 +322,7 @@ void karakter(int i, int j, int x, int y) // yeme islemi
                 }
             }
 
-            else if (savechar[x][y + 1] == "X ")
+            else if (sembol_mu(savechar[x][y + 1], "X "))
             {
 
                 if (y == sutun - 1 && x != satir)
@@ -332,14 +338,14 @@ void karakter(int i, int j, int x, int y) // yeme islemi
                 y = -2;
             }
 
-            system("cls");
+            clear_screen();
             for (int a = 0; a <= satir; a++)
             {
                 for (int b = 0; b <= sutun; b++)
                 {
                     printf("%s", savechar[a][b]);
                 }
-                printf("%s\n");
+                printf("\n");
             }
 
             if (y == (sutun) && x == satir)
@@ -354,10 +360,10 @@ void karakter(int i, int j, int x, int y) // yeme islemi
 
     // son olarak canli pire ise yapilamsi gereken islemler asagida yer aliyor
 
-    else if (savechar[i][j] == "P ")
+    else if (sembol_mu(savechar[i][j], "P "))
     {
 
-        if (savechar[x][y + 1] == "S " || savechar[x][y + 1] == "B " || savechar[x][y + 1] == "S ")
+        if (sembol_mu(savechar[x][y + 1], "S ") || sembol_mu(savechar[x][y + 1], "B ") || sembol_mu(savechar[x][y + 1], "S "))
         {
             savechar[i][j] = "X ";
             if (y == (sutun - 1) && x == satir)
@@ -366,9 +372,9 @@ void karakter(int i, int j, int x, int y) // yeme islemi
                 printf("%s%s:(%d,%d)\n", "kazanan : ", savechar[x][y + 1], xkonum[x][y + 1], ykonum[x][y + 1]);
             }
         }
-        else if (savechar[x][y + 1] == "P ")
+        else if (sembol_mu(savechar[x][y + 1], "P "))
         {
-            while (!(savechar[i][j] == "X "))
+            while (!sembol_mu(savechar[i][j], "X "))
             {
                 if (data[i][j] > data[x][y + 1])
                 {
@@ -396,14 +402,14 @@ void karakter(int i, int j, int x, int y) // yeme islemi
                     x++;
                     y = -2;
                 }
-                system("cls");
+                clear_screen();
                 for (int a = 0; a <= satir; a++)
                 {
                     for (int b = 0; b <= sutun; b++)
                     {
                         printf("%s", savechar[a][b]);
                     }
-                    printf("%s\n");
+                    printf("\n");
                 }
 
                 if (y == (sutun) && x == satir)
@@ -421,7 +427,7 @@ void karakter(int i, int j, int x, int y) // yeme islemi
             x++;
             y = -1;
         }
-        system("cls");
+        clear_screen();
         for (int a = 0; a <= satir; a++)
         {
             for (int b = 0; b <= sutun; b++)
@@ -429,7 +435,7 @@ void karakter(int i, int j, int x, int y) // yeme islemi
                 printf("%s", savechar[a][b]);
             }
 
-            printf("%s\n");
+            printf("\n");
         }
 
         y++;
@@ -438,6 +444,7 @@ void karakter(int i, int j, int x, int y) // yeme islemi
 
 void hsavas(const habitat this) // savas fonksiyon cagracak olan fonksiyon
 {
+    (void)this;
     int i = 0;
     int j = -1;
 

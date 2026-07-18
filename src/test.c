@@ -1,16 +1,17 @@
-#include <conio.h>
 #include "habitat.h"
+#include "platform.h"
+
 int main()
 {
     struct HABITAT *habitat; // habitat nesnesi olusturma
-    system("cls");
+    clear_screen();
     printf("%s", "{ ilk habitat }\n\n");
     habitat = newhabitat(); // habitiat olusturma fonksiyonu
 
     clock_t start_time, end_time; // zamani sayacak olan fonsksiyon
     double elapsed_time;
     printf("baslamak icin Her hangi bir tusa basiniz...\n");
-    _getch();
+    wait_for_key();
 
     start_time = clock();
     habitat->savas(habitat);
