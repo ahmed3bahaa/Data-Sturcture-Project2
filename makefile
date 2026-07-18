@@ -1,5 +1,5 @@
 CC = gcc
-CFLAGS = -I ./include -Wall -Wextra
+CFLAGS = -fno-common -I ./include -Wall -Wextra
 
 SRC_DIR = src
 OBJ_DIR = lib

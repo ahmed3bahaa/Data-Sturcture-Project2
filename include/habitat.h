@@ -20,8 +20,8 @@ struct HABITAT
 };
 typedef struct HABITAT *habitat;
 habitat newhabitat(); // yeni habitat olusturur
-char *savechar[10000][10000];
-int xkonum[10000][10000];
-int ykonum[10000][10000];
+extern char *savechar[10000][10000];
+extern int xkonum[10000][10000];
+extern int ykonum[10000][10000];
 void hsavas(const habitat);       // savas fonksiyonu
 void habitatyoket(const habitat); // habitati yok edecek metot
