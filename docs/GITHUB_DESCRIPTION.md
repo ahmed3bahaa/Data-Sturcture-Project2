@@ -1,34 +1,25 @@
-# GitHub Description
+﻿# GitHub Repository Setup Notes
 
-Use this in the GitHub repository About section:
+Use this text in the GitHub repository About section:
 
-```text
-C data structures project that simulates a habitat battle system using structs, function pointers, 2D arrays, file parsing, and rule-based organism interactions.
-```
+~~~text
+C data structures habitat simulation that maps numeric grid values to organisms and runs rule-based battles until a final winner remains.
+~~~
 
 ## Suggested Topics
 
-```text
-c
-data-structures
-simulation
-pointers
-structs
-function-pointers
-makefile
-gcc
-university-project
-```
+~~~text
+c, data-structures, simulation, pointers, structs, makefile, gcc
+~~~
 
-## Longer Summary
+## README Image Placeholders
 
-Data Structure Project 2 is a C habitat simulation assignment. It reads a numeric matrix from `data.txt`, maps each number to an organism type, builds a symbol-based grid, and resolves battles between organisms until one winner remains. The code demonstrates C structs, function pointers, file parsing, 2D arrays, dynamic allocation, and a modular source/header layout.
+The README follows the structure from `ahmed3bahaa/readme-template` and currently uses placeholder images under `docs/images/`:
 
-## Visuals Recommendation
+- `docs/images/logo-placeholder.svg`
+- `docs/images/project-overview-placeholder.svg`
+- `docs/images/workflow-placeholder.svg`
 
-Visuals are optional but useful. This is a terminal project, so the best visuals would be:
+Replace these files manually with final screenshots or diagrams when they are ready. Keep the same filenames if you do not want to edit the README again.
 
-- Screenshot of the initial habitat grid.
-- Screenshot of the winner output.
-- Simple class/struct relationship diagram: `CANLI -> BITKI`, `CANLI -> BOCEK -> SINEK/PIRE`.
-- Short terminal GIF showing the simulation.
+Do not commit private credentials, real secrets, or large generated artifacts. Use sanitized visuals for public GitHub documentation.

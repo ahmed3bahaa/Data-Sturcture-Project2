@@ -3,3 +3,4 @@
 *.md text eol=lf
 *.txt text eol=lf
 makefile text eol=lf
+*.svg text eol=lf
