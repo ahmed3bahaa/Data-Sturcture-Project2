@@ -1,25 +1,10 @@
-﻿# GitHub Repository Setup Notes
+# GitHub Description
 
-Use this text in the GitHub repository About section:
+C++ console assignment that reads tree data from a text file, builds binary search trees, stores them in a linked list, and lets the user navigate, mirror, or delete selected trees.
 
-~~~text
-C data structures habitat simulation that maps numeric grid values to organisms and runs rule-based battles until a final winner remains.
-~~~
+## README Visuals
 
-## Suggested Topics
+The README uses these checked-in images:
 
-~~~text
-c, data-structures, simulation, pointers, structs, makefile, gcc
-~~~
-
-## README Image Placeholders
-
-The README follows the structure from `ahmed3bahaa/readme-template` and currently uses placeholder images under `docs/images/`:
-
-- `docs/images/logo-placeholder.svg`
-- `docs/images/project-overview-placeholder.svg`
-- `docs/images/workflow-placeholder.svg`
-
-Replace these files manually with final screenshots or diagrams when they are ready. Keep the same filenames if you do not want to edit the README again.
-
-Do not commit private credentials, real secrets, or large generated artifacts. Use sanitized visuals for public GitHub documentation.
+- `docs/images/Initial_State.png` - Initial tree list state.
+- `docs/images/Output.png` - Tree operation output.

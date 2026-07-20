@@ -7,16 +7,13 @@
 
 <br />
 <div align="center">
-  <a href="https://github.com/ahmed3bahaa/Data-Sturcture-Project2">
-    <img src="docs/images/logo-placeholder.svg" alt="Data Structure Project 2 logo placeholder" width="90" height="90">
-  </a>
 
   <h3 align="center">Data Structure Project 2</h3>
 
   <p align="center">
     C data structures habitat simulation that maps numeric grid values to organisms and runs rule-based battles until a final winner remains.
     <br />
-    <a href="docs/GITHUB_DESCRIPTION.md"><strong>Explore the docs Â»</strong></a>
+    <a href="docs/GITHUB_DESCRIPTION.md"><strong>Explore the docs</strong></a>
     <br />
     <br />
     <a href="#usage">View Usage</a>
@@ -46,7 +43,9 @@
 
 ## About The Project
 
-[![Project overview placeholder][project-screenshot]](#usage)
+<p align="center">
+  <img src="docs/images/Initial_State.png" alt="Initial tree list state" width="86%">
+</p>
 
 C data structures habitat simulation that maps numeric grid values to organisms and runs rule-based battles until a final winner remains.
 
@@ -60,7 +59,6 @@ The repository currently offers:
 - Reports winner and coordinates
 - Measures battle execution time
 
-This README follows the shared template requested for the repository set and keeps the claims limited to files and documentation present in this project.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -107,31 +105,22 @@ make run
 .\bin\test.exe
 ~~~
 
-### Visual Placeholders
+### Example Output
 
-Placeholder images are included under `docs/images/` so you can replace them manually later without changing the README layout.
+The screenshots show the initial list state and a sample program output after running the tree operations from the console.
 
 <p align="center">
-  <img src="docs/images/project-overview-placeholder.svg" alt="Data Structure Project 2 overview placeholder" width="48%">
-  <img src="docs/images/workflow-placeholder.svg" alt="Data Structure Project 2 workflow placeholder" width="48%">
+  <img src="docs/images/Initial_State.png" alt="Initial tree list state" width="48%">
+  <img src="docs/images/Output.png" alt="Tree operation output" width="48%">
 </p>
-
-Suggested final visuals:
-
-- Project overview screenshot or main terminal output.
-- Workflow, architecture, or data-flow diagram.
-- Example result, dashboard, report, or generated artifact screenshot.
-- Short GIF only when it is small and useful.
-
-Avoid committing large raw videos, private datasets, credentials, runtime logs, or generated secrets. Use sanitized screenshots and diagrams.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ## How It Works
 
-`	ext
+```text
 data.txt numeric grid -> organism mapping -> habitat display -> battle simulation -> winner report
-`
+```
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -158,18 +147,16 @@ make compile
 make run
 ~~~
 
-Some validations depend on local tools, services, datasets, API credentials, or a configured lab environment.
+Live checks need the matching local services, datasets, credentials, or lab tools installed first.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
 ## Roadmap
 
-- [ ] Replace placeholder images with final screenshots or diagrams.
-- [ ] Keep setup commands synchronized with the current project files.
-- [ ] Add more examples or test fixtures when the project grows.
-- [ ] Add a repository-level license if the project will be reused outside its original context.
-
-See the [open issues](https://github.com/ahmed3bahaa/Data-Sturcture-Project2/issues) for proposed features and known issues.
+- Add more sample `agaclar.txt` inputs to make edge cases easier to test.
+- Document the tree scoring and mirror operations beside the console controls.
+- Add small automated tests for insertion, deletion, traversal, and linked-list navigation.
+- Keep the Windows and MinGW build instructions close to the makefile behavior.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -208,7 +195,7 @@ Contributions are welcome for documentation, examples, tests, and implementation
 
 ## License
 
-No repository-level license file was verified in this project. Add a license before reuse or distribution outside the intended coursework, lab, or prototype context.
+This repository does not include a root license yet. Add one before reusing or distributing the project outside its original coursework, lab, or prototype context.
 
 <p align="right">(<a href="#readme-top">back to top</a>)</p>
 
@@ -235,4 +222,3 @@ Project Link: [https://github.com/ahmed3bahaa/Data-Sturcture-Project2](https://g
 [stars-url]: https://github.com/ahmed3bahaa/Data-Sturcture-Project2/stargazers
 [issues-shield]: https://img.shields.io/github/issues/ahmed3bahaa/Data-Sturcture-Project2.svg?style=for-the-badge
 [issues-url]: https://github.com/ahmed3bahaa/Data-Sturcture-Project2/issues
-[project-screenshot]: docs/images/project-overview-placeholder.svg
